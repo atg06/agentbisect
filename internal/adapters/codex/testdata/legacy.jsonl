@@ -1,0 +1,4 @@
+{"id": "legacy-1", "timestamp": "2026-01-01T09:00:00Z", "instructions": "x"}
+{"type": "message", "role": "user", "content": [{"type": "input_text", "text": "legacy prompt"}]}
+{"type": "function_call", "name": "shell", "arguments": "{\"command\": [\"apply_patch\", \"*** Begin Patch\\n*** Add File: src/hello.txt\\n+hello\\n+world\\n*** End Patch\"]}", "call_id": "l1"}
+not json at all

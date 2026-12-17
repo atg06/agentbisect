@@ -1,0 +1,56 @@
+name: Bug report
+description: Something in agentbisect is wrong
+labels: [bug]
+body:
+  - type: input
+    id: version
+    attributes:
+      label: agentbisect version
+      description: Output of `agentbisect version`
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: Agent that produced the session
+      options:
+        - Claude Code
+        - Codex CLI
+        - Generic JSONL
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: os
+    attributes:
+      label: OS and architecture
+      placeholder: e.g. macOS 15 arm64, Windows 11 amd64
+    validations:
+      required: true
+  - type: textarea
+    id: command
+    attributes:
+      label: Command that failed
+      description: Exact command line. Redact paths or secrets if needed.
+      render: shell
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Output
+      description: Terminal output (or `--json` output). Redact any prompts or code you do not want public.
+      render: shell
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behaviour
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked that the issue is not already reported
+          required: true

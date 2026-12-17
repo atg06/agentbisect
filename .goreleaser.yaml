@@ -1,0 +1,61 @@
+version: 2
+
+project_name: agentbisect
+
+before:
+  hooks:
+    - go mod tidy
+
+builds:
+  - id: agentbisect
+    main: ./cmd/agentbisect
+    binary: agentbisect
+    env:
+      - CGO_ENABLED=0
+    goos:
+      - linux
+      - darwin
+      - windows
+    goarch:
+      - amd64
+      - arm64
+    flags:
+      - -trimpath
+    # NOTE: cmd/agentbisect/main.go declares `const version = "0.1.0"`.
+    # The linker's -X only overrides string *variables*, so this flag is a
+    # no-op until main.go uses `var version = "0.1.0"`. Tracked as a Go change.
+    ldflags:
+      - -s -w -X main.version={{ .Version }}
+
+archives:
+  - id: default
+    formats:
+      - tar.gz
+    name_template: >-
+      {{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}
+    format_overrides:
+      - goos: windows
+        formats:
+          - zip
+    files:
+      - LICENSE
+      - docs/README.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+changelog:
+  sort: asc
+  filters:
+    exclude:
+      - '^docs:'
+      - '^test:'
+      - '^ci:'
+
+release:
+  github:
+    owner: atg06
+    name: agentbisect
+  draft: true
+  prerelease: auto

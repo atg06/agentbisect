@@ -1,0 +1,24 @@
+bin/
+dist/
+*.exe
+*.test
+*.out
+coverage.*
+*.prof
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Added by pre-publish check
+coverage.out
+.env
+.env.*
+*.pem
+*.key
+*.keystore
+*.jks
+*.orig
+*.rej
+ofis/
+.claude/
